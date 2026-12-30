@@ -1,0 +1,9 @@
+[
+  {"animal": "cat", "kind": "injured", "status": "open", "description": "橘貓後腳跛行,躲在花圃裡,會怕人。", "place": "成功大學光復校區側門", "lat": 22.9975, "lng": 120.2168, "hoursAgo": 2},
+  {"animal": "dog", "kind": "stray", "status": "working", "description": "黑色中型犬,沒有項圈,個性溫和。", "place": "安平老街入口", "lat": 23.0011, "lng": 120.1606, "hoursAgo": 9},
+  {"animal": "reptile", "kind": "invasive", "status": "open", "description": "約一公尺長的綠鬣蜥,在水溝邊曬太陽。", "place": "林園工業區排水溝", "lat": 22.5059, "lng": 120.3857, "hoursAgo": 20},
+  {"animal": "bird", "kind": "injured", "status": "done", "description": "小麻雀翅膀受傷,已送獸醫院。", "place": "臺中公園", "lat": 24.1448, "lng": 120.6846, "hoursAgo": 46},
+  {"animal": "dog", "kind": "lost", "status": "open", "description": "柴犬「麻糬」走失,紅色項圈,叫名字會回應。", "place": "大安森林公園", "lat": 25.0297, "lng": 121.5358, "hoursAgo": 5},
+  {"animal": "fish", "kind": "invasive", "status": "working", "description": "池子裡有好幾隻玻璃魚和魚虎。", "place": "澄清湖", "lat": 22.6586, "lng": 120.352, "hoursAgo": 70},
+  {"animal": "other", "kind": "other", "status": "open", "description": "有隻松鼠卡在護欄中間。", "place": "花蓮美崙山公園", "lat": 23.9905, "lng": 121.615, "hoursAgo": 30}
+]

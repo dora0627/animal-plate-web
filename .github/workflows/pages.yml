@@ -1,0 +1,28 @@
+# 把純靜態展示版發布到 GitHub Pages。手動執行:Actions → 發布展示版 → Run workflow
+# 第一次要先到 Settings → Pages,把 Source 設成 GitHub Actions
+name: 發布展示版
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build:static -- ${{ github.event.repository.name }}
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: .output/public }
+      - id: deploy
+        uses: actions/deploy-pages@v4

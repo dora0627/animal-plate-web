@@ -20,6 +20,20 @@ npm run seed-demo      # 選用：放 7 筆示範通報（先打開一次首頁�
 npm run make-admin -- 你的Email    # 先在網站註冊，再設成管理員
 ```
 
+## 純靜態展示版
+
+不需要伺服器和資料庫，可以放在任何靜態空間：
+
+```bash
+npm run build:static                       # 網站在網域根目錄
+npm run build:static -- animal-plate-web   # 網站在 /animal-plate-web/ 底下（GitHub Pages）
+npx serve .output/public                   # 在自己電腦上看（要用上面第一種）
+```
+
+- 畫面跟完整版共用，只有後端換成 [app/utils/demo-api.ts](app/utils/demo-api.ts)：通報和照片存在訪客自己的瀏覽器，不會共用，也不會送到任何地方
+- 沒有帳號密碼，改成選「一般民眾」或「管理員」試用
+- 發布到 GitHub Pages：Settings → Pages 把 Source 設成 GitHub Actions，再到 Actions 執行「發布展示版」。免費方案只有公開的 repo 能用 Pages，而且發布的網頁任何人都看得到
+
 ## 測試
 
 ```bash

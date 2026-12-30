@@ -3,6 +3,7 @@ import type { Kind, Report } from '#shared/utils/options'
 import { SHELTERS, type Shelter } from '#shared/utils/shelters'
 
 const { data: reports, error } = await useFetch<Report[]>('/api/reports', { key: 'map-reports', default: () => [] })
+const demo = useDemo()
 const kind = ref<Kind | null>(null), showDone = ref(false), showShelters = ref(true)
 const shown = computed(() => reports.value.filter((r) => (!kind.value || r.kind === kind.value) && (showDone.value || r.status !== 'done')))
 const picked = ref<{ report?: Report; shelter?: Shelter } | null>(null)
@@ -16,6 +17,7 @@ function open(r: Report) { picked.value = { report: r }; map.value?.go(r.lat, r.
     <h1 class="sr">動物通報地圖</h1>
     <aside>
       <h2>最近的通報</h2>
+      <p v-if="demo" class="dim">展示版：這些是示範資料，不是真的通報。</p>
       <p v-if="error" class="error">通報載入失敗，請重新整理</p>
       <p v-else-if="!shown.length" class="dim">{{ reports.length ? '沒有符合篩選條件的通報。' : '還沒有人通報。看到需要幫忙的動物，就從上方的「通報」開始。' }}</p>
       <div class="rows"><button v-for="r in shown" :key="r.id" type="button" :class="{ on: picked?.report?.id === r.id }" @click="open(r)">
@@ -31,6 +33,7 @@ function open(r: Report) { picked.value = { report: r }; map.value?.go(r.lat, r.
         <button type="button" class="chip" :aria-pressed="showShelters" @click="showShelters = !showShelters">收容所</button>
       </div>
       <button type="button" class="near" :disabled="busy" aria-label="移到我的位置" title="移到我的位置" @click="near"><AppIcon name="locate" /></button>
+      <p v-if="demo" class="demo-tag">展示版・示範資料</p>
       <p v-if="locateError" class="toast" role="alert">{{ locateError }}</p>
       <section v-if="picked" class="sheet" aria-live="polite">
         <button type="button" class="x" aria-label="關閉" @click="picked = null"><AppIcon name="close" /></button>
@@ -55,10 +58,11 @@ aside { overflow-y: auto; padding: 20px 14px; background: #fff; } aside h2, asid
 .filters .chip { flex: none; border-color: transparent; box-shadow: 0 1px 4px rgb(51 36 74 / .25); }
 .near { position: absolute; z-index: 500; right: 10px; bottom: 104px; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #fff; color: var(--action); box-shadow: 0 1px 5px rgb(51 36 74 / .35); }
 .toast { position: absolute; z-index: 600; left: 50%; top: 66px; translate: -50%; width: max-content; max-width: calc(100% - 24px); padding: 10px 16px; border-radius: 12px; background: var(--ink); color: #fff; }
+.demo-tag { display: none; position: absolute; z-index: 500; left: 10px; bottom: 26px; padding: 5px 12px; border-radius: 999px; background: var(--yellow); font-size: .88rem; }
 .sheet { position: absolute; z-index: 700; left: 14px; bottom: 14px; width: min(400px, calc(100% - 90px)); border-radius: 20px; background: #fff; box-shadow: 0 4px 18px rgb(51 36 74 / .28); }
 .x { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 40px; height: 40px; border: 0; background: none; } .sheet :deep(.row) { padding-right: 44px; }
 .shelter { display: grid; gap: 8px; justify-items: start; padding: 18px 48px 18px 18px; }
-@media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } aside { display: none; } }
+@media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } aside { display: none; } .demo-tag { display: block; } }
 @media (max-width: 700px) {
   .wrap { height: calc(100dvh - var(--bar) - 62px - env(safe-area-inset-bottom)); }
   .sheet { left: 10px; bottom: 24px; width: calc(100% - 20px); }
