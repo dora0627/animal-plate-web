@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Animal Plate"><clipPath id="c"><circle cx="256" cy="256" r="236"/></clipPath><circle cx="256" cy="256" r="244" fill="#8c9eff" stroke="#ffd200" stroke-width="16"/><g clip-path="url(#c)"><g transform="translate(-36 -26) scale(1.7)"><g stroke="#33244a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M112 300C108 246 138 214 178 214s72 30 72 86z" fill="#a9abb8"/>
+<g transform="rotate(-9 172 178)">
+<path d="M92 148 84 82q-1-9 8-5l46 25q34-9 68 0l46-25q9-4 8 5l-8 66c6 60-32 92-80 92s-86-32-80-92z" fill="#a9abb8"/>
+<path d="m100 101 5 31 22-20zM244 101l-5 31-22-20z" fill="#f79a9a" stroke="none"/>
+<path d="M172 134c-13 0-15 22-21 36-7 14-40 14-40 36 6 22 32 34 61 34s55-12 61-34c0-22-33-22-40-36-6-14-8-36-21-36z" fill="#fff" stroke="none"/>
+<path d="M172 100v22M150 103l3 18M194 103l-3 18" stroke="#c8693b" stroke-width="8" fill="none"/>
+<path d="M108 152q18-1 34 15-6 13-19 12-14-2-15-27zM236 152q-18-1-34 15 6 13 19 12 14-2 15-27z" fill="#ffe14a" stroke-width="6"/>
+<path d="M124 158v17M220 158v17" stroke-width="7"/>
+<path d="M163 191h18l-9 9z" fill="#f79a9a" stroke-width="5"/>
+<path d="M172 201v6M158 220q14-15 28 0" fill="none" stroke-width="6"/>
+<path d="M112 204l-34-6M112 214l-32 6M232 204l34-6M232 214l32 6" fill="none" stroke-width="4"/>
+</g></g><g stroke="#33244a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M108 296q-3-32 23-32t24 32q0 16-24 16t-23-16zM208 292q-3-32 23-32t24 32q0 16-24 16t-23-16z" fill="#fff"/>
+<path d="M123 298v13M139 298v13M223 294v13M239 294v13" fill="none" stroke-width="5"/>
+</g></g></g></svg>
